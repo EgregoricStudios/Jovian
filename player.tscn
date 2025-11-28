@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://bdee0xbxfeqgi"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_kbt38"]
+[ext_resource type="Texture2D" uid="uid://dga08d03v506h" path="res://dodge_assets/art/playerGrey_up2.png" id="1_ubfja"]
+[ext_resource type="Texture2D" uid="uid://duortb1mys5h4" path="res://dodge_assets/art/playerGrey_up1.png" id="2_3klvd"]
+[ext_resource type="Texture2D" uid="uid://dpeo6vkhrtjvd" path="res://dodge_assets/art/playerGrey_walk1.png" id="3_g152t"]
+[ext_resource type="Texture2D" uid="uid://1b7scvs762xp" path="res://dodge_assets/art/playerGrey_walk2.png" id="4_x8hls"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qxdt5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ubfja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3klvd")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_g152t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x8hls")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0nmka"]
+radius = 27.0
+height = 68.0
+
+[node name="Player" type="Area2D"]
+script = ExtResource("1_kbt38")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qxdt5")
+animation = &"walk"
+frame_progress = 0.326002
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0nmka")
+metadata/_edit_group_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
